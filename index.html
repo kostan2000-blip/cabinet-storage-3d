@@ -97,6 +97,7 @@
         <button class="btn-pill" data-door="0">Закрыто</button>
         <button class="btn-pill active" data-door="0.92">Открыть</button>
         <button id="btn-hide-doors" class="btn-pill">Скрыть двери</button>
+        <button id="btn-trouser-mode" class="btn-pill active" title="Переключить место быстрой перекладины для повседневных брюк">Брюки: на двери + брючница</button>
         <button id="btn-evminov" class="btn-pill active">Доска Евминова</button>
       </div>
       <div class="grp">
@@ -318,15 +319,15 @@
 
   const VARIANTS = {
     g1: {
-      banner: 'Г1 · Пятиугольная 1500×1090 · 2 яруса штанг (2,42 м) + антресоль 1 м²',
-      title: 'Г1 · Пятиугольная · 2 яруса штанг',
-      desc: 'Асимметричный скос (левый торец 600, правый 380 → широкий проём 1222 мм). Максимальная длина вешалок (2,42 пог.м) без сложной фурнитуры + огромная Г-антресоль 474 мм под синие ящики и пуф.',
-      rod: '2,42 м', vol: '3,47 м³', gtr: '3–4 + чемод.', doorType: '2 распашные диагональные (595 мм)',
+      banner: 'Г1+ · Пятиугольная 1500×1090 · Перекладина для брюк + брючница + 2 яруса',
+      title: 'Г1+ · Пятиугольная · Брюки под рукой',
+      desc: 'Асимметричный скос (левый торец 600, правый 380 → проём 1222 мм). Быстрая чёрная перекладина для повседневных брюк прямо на внутренней стороне правой двери (+ выдвижная брючница на 6 пар внутри, либо опция рейлинга снаружи слева).',
+      rod: '2,0 м + 9 брюк', vol: '3,47 м³', gtr: '3–4 + чемод.', doorType: '2 распашные (зеркало + перекладина брюк)',
       bullets: [
-        '<b>Левый блок (960 мм):</b> 2 полных яруса штанг (1,92 м) — рубашки/куртки сверху + брюки/кофты снизу (35–40 плечиков).',
-        '<b>Правый угол (500 мм):</b> длинная одежда 145 см + <b>синий чемодан Samsonite</b> прямо под ней.',
-        '<b>Правая стена (380×514 мм):</b> 3–4 гитары в чехлах стоя + 3 полки над ними.',
-        '<b>Сверху:</b> сплошная Г-антресоль 1,0 м² (высота 474 мм) — 3 синих ящика, коробки и пуф.'
+        '<b>Повседневные брюки (на двери):</b> чёрный рейлинг 440 мм на внутренней стороне правой двери (высота 1000 мм, зазор при закрытии 53–420 мм — ничего не цепляет и 100% чисто в комнате!).',
+        '<b>Выдвижная брючница внутри (480 мм):</b> 6–7 перекладин на направляющих в нижнем ярусе слева + штанга 480 мм рядом и сплошная верхняя штанга 960 мм.',
+        '<b>Правый угол (500 мм) + стена (380 мм):</b> длинная одежда 145 см, синий чемодан внизу, 3–4 гитары в чехлах и 3 полки сверху.',
+        '<b>Сверху:</b> Г-антресоль 1,0 м² (H=474 мм) под 3 синих ящика, коробки и пуф. Кнопкой сверху можно примерить перекладину снаружи на левом торце.'
       ]
     },
     g2: {
@@ -368,7 +369,7 @@
 
   const state = {
     variant: 'g1', style: 'cashmere', light: 'day',
-    doorTgt: 0.92, doorCur: 0.92, hideDoors: false, showEvminov: true,
+    doorTgt: 0.92, doorCur: 0.92, hideDoors: false, showEvminov: true, trouserOutside: false,
     dimMode: 'off', ceilAlpha: 0.90, ortho: false, spin: false
   };
 
@@ -414,7 +415,7 @@
     gl.drawArrays(gl.TRIANGLES,0,36);
   }
 
-  function drawHingedDoor(hx, hz, y0, y1, width, thick, baseAngle, swingAngle, col, handleCol, handleSide=1, mirrorInner=false) {
+  function drawHingedDoor(hx, hz, y0, y1, width, thick, baseAngle, swingAngle, col, handleCol, handleSide=1, mirrorInner=false, trouserBarInner=false) {
     const ang = baseAngle + swingAngle;
     const cx = hx + Math.cos(ang) * (width * 0.5);
     const cz = hz - Math.sin(ang) * (width * 0.5);
@@ -423,6 +424,28 @@
     if (mirrorInner) {
       const mOff = (thick * 0.5 + 0.003) * (-handleSide);
       drawTBox(mat4TRS(cx + Math.sin(ang)*mOff, cy, cz + Math.cos(ang)*mOff, ang, width - 0.07, sy - 0.22, 0.005), [0.82,0.85,0.88], { tex:5, rough:0.08, metal:0.9 });
+    }
+    if (trouserBarInner) {
+      // Sleek black matte horizontal rail (L=440 mm, standoff=60 mm) at y=1.02 m + 2 draped everyday trousers!
+      const inSign = -handleSide;
+      const bOff = (thick * 0.5 + 0.060) * inSign;
+      const bMid = width * 0.52;
+      const bx = hx + Math.cos(ang)*bMid + Math.sin(ang)*bOff;
+      const bz = hz - Math.sin(ang)*bMid + Math.cos(ang)*bOff;
+      drawTBox(mat4TRS(bx, 1.02, bz, ang, 0.44, 0.018, 0.018), handleCol, { rough: 0.30, metal: 0.7 });
+      // Two brackets back to door
+      [-0.19, 0.19].forEach(d => {
+        const kOff = (thick * 0.5 + 0.030) * inSign;
+        const kx = hx + Math.cos(ang)*(bMid+d) + Math.sin(ang)*kOff;
+        const kz = hz - Math.sin(ang)*(bMid+d) + Math.cos(ang)*kOff;
+        drawTBox(mat4TRS(kx, 1.02, kz, ang, 0.018, 0.022, 0.062), handleCol, { rough: 0.30, metal: 0.7 });
+      });
+      // Two pairs of casual trousers draped over the bar (grey + denim)
+      [[-0.09, [0.34,0.36,0.38]], [0.09, [0.22,0.32,0.48]]].forEach(([d, pCol]) => {
+        const px = hx + Math.cos(ang)*(bMid+d) + Math.sin(ang)*bOff;
+        const pz = hz - Math.sin(ang)*(bMid+d) + Math.cos(ang)*bOff;
+        drawTBox(mat4TRS(px, 0.72, pz, ang, 0.16, 0.62, 0.042), pCol, { rough: 0.90 });
+      });
     }
     const hDist = width - 0.042;
     const nx = Math.sin(ang) * (thick * 0.5 + 0.010) * handleSide;
@@ -536,9 +559,27 @@
       drawBox(2.08, 2.08+t, 0.01, 2.06, 0.01, 0.54, oak, {tex:1});
       drawBox(X0+t, XR-t, 2.06, 2.06+t, 0.01, 0.55, oak, {tex:1}); // back mezzanine
       drawBox(X0+t, 2.08, 1.04, 1.04+t, 0.01, 0.52, oak, {tex:1}); // divider shelf between 2 tiers
-      // 2-tier hanging (1.92 m!)
+      // 2-tier hanging: upper full 960 mm + lower split: left 480 mm PULL-OUT TROUSER RACK + right 480 mm short rail!
       drawClothes(X0+0.03, 2.07, 1.98, 0.28, 9, 0.84, false);
-      drawClothes(X0+0.03, 2.07, 0.98, 0.28, 9, 0.82, false);
+      const xSplit = X0 + 0.490;
+      drawBox(xSplit, xSplit+t, 0.01, 1.04, 0.01, 0.52, oak, {tex:1});
+      // Pull-out multi-bar trouser rack (6 bars, y=0.92, slightly slid forward!)
+      drawBox(X0+0.03, xSplit-0.01, 0.90, 0.94, 0.04, 0.56, blk, {rough:0.35,metal:0.7});
+      for (let ti=0; ti<5; ti++) {
+        const tx = X0 + 0.07 + ti * 0.082;
+        const pCol = ti%2===0 ? [0.24,0.31,0.44] : [0.34,0.36,0.38];
+        drawBox(tx-0.018, tx+0.018, 0.28, 0.91, 0.10, 0.52, pCol, {rough:0.9});
+      }
+      // Lower right short rail (480 mm)
+      drawClothes(xSplit+0.03, 2.07, 0.98, 0.28, 5, 0.82, false);
+      // Optional OUTER trouser bar on left exterior side panel (toggleable!)
+      if (state.trouserOutside) {
+        drawBox(X0-0.065, X0-0.045, 1.01, 1.03, 0.14, 0.56, blk, {rough:0.3,metal:0.7});
+        drawBox(X0-0.06, X0, 1.01, 1.03, 0.15, 0.17, blk, {rough:0.3,metal:0.7});
+        drawBox(X0-0.06, X0, 1.01, 1.03, 0.53, 0.55, blk, {rough:0.3,metal:0.7});
+        drawBox(X0-0.078, X0-0.032, 0.40, 1.02, 0.22, 0.36, [0.34,0.36,0.38], {rough:0.9});
+        drawBox(X0-0.078, X0-0.032, 0.42, 1.02, 0.39, 0.52, [0.22,0.32,0.48], {rough:0.9});
+      }
       // Right-back long clothes (0.50 m) + blue Samsonite suitcase below!
       drawClothes(2.10, XR-0.04, 1.98, 0.28, 4, 1.20, true);
       drawBlueSuitcase(2.34, 0.01, 0.28);
@@ -559,8 +600,8 @@
 
       if (!state.hideDoors) {
         const halfD = dLen * 0.5;
-        drawHingedDoor(X0, zL, 0.015, H_CORP-0.04, halfD, 0.018, dAng, -openK * 1.55, fac, blk, 1, true);
-        drawHingedDoor(xR, D, 0.015, H_CORP-0.04, halfD, 0.018, dAng + Math.PI, openK * 1.55, fac, blk, -1, false);
+        drawHingedDoor(X0, zL, 0.015, H_CORP-0.04, halfD, 0.018, dAng, -openK * 1.55, fac, blk, 1, true, false);
+        drawHingedDoor(xR, D, 0.015, H_CORP-0.04, halfD, 0.018, dAng + Math.PI, openK * 1.55, fac, blk, -1, false, !state.trouserOutside);
       }
     }
 
@@ -677,8 +718,8 @@
 
       if (!state.hideDoors) {
         const halfD = dLen * 0.5;
-        drawHingedDoor(X0, zL, 0.015, H_CORP-0.04, halfD, 0.018, dAng, -openK * 1.55, fac, blk, 1, true);
-        drawHingedDoor(xR, D, 0.015, H_CORP-0.04, halfD, 0.018, dAng + Math.PI, openK * 1.55, fac, blk, -1, false);
+        drawHingedDoor(X0, zL, 0.015, H_CORP-0.04, halfD, 0.018, dAng, -openK * 1.55, fac, blk, 1, true, false);
+        drawHingedDoor(xR, D, 0.015, H_CORP-0.04, halfD, 0.018, dAng + Math.PI, openK * 1.55, fac, blk, -1, false, !state.trouserOutside);
       }
     }
 
@@ -699,10 +740,11 @@
       { p:[2.35, 2.58, 1.65], t:'Натяжной потолок h=2600 (зазор 50 мм)', cls:'room' },
     ];
     if (state.variant === 'g1') return [
-      { p:[1.58, 1.52, 0.35], t:'2 яруса штанг: 960×2 = 1,92 м', cls:'' },
+      { p:[1.34, 0.78, 0.42], t:'Выдвижная брючница (6 пар)', cls:'' },
+      { p:[1.62, 1.72, 0.35], t:'Верхняя штанга 960 + нижняя 480', cls:'' },
       { p:[2.32, 0.95, 0.30], t:'Длинная 500 мм + чемодан', cls:'' },
       { p:[2.36, 0.75, 0.86], t:'4 гитары + 3 полки (380 мм)', cls:'' },
-      { p:[1.75, 2.34, 0.30], t:'Г-антресоль 1,0 м² (H=474 мм)', cls:'' },
+      { p:[1.95, 1.12, 1.18], t: state.trouserOutside ? 'Снаружи слева: перекладина брюк' : 'На правой двери: перекладина для брюк на сегодня!', cls:'room' },
     ];
     if (state.variant === 'g2') return [
       { p:[1.24, 1.10, 0.82], t:'БОНУС: стеллаж 240 мм (7 полок!)', cls:'' },
@@ -857,6 +899,10 @@
     document.querySelectorAll('[data-door]').forEach(x => x.classList.remove('active'));
   });
   document.getElementById('btn-hide-doors').addEventListener('click', e => { state.hideDoors = !state.hideDoors; e.currentTarget.classList.toggle('active', state.hideDoors); });
+  document.getElementById('btn-trouser-mode').addEventListener('click', e => {
+    state.trouserOutside = !state.trouserOutside;
+    e.currentTarget.textContent = state.trouserOutside ? 'Брюки: снаружи слева + брючница' : 'Брюки: на двери + брючница';
+  });
   document.getElementById('btn-evminov').addEventListener('click', e => { state.showEvminov = !state.showEvminov; e.currentTarget.classList.toggle('active', state.showEvminov); });
   document.querySelectorAll('[data-style]').forEach(b => b.addEventListener('click', () => { state.style = b.dataset.style; document.querySelectorAll('[data-style]').forEach(x => x.classList.toggle('active', x === b)); }));
   document.querySelectorAll('[data-light]').forEach(b => b.addEventListener('click', () => { state.light = b.dataset.light; document.querySelectorAll('[data-light]').forEach(x => x.classList.toggle('active', x === b)); }));
