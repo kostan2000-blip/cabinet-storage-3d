@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>3D-Студия: Кабинет — 4 варианта зоны хранения (1400×1100 · h=2600)</title>
+<title>3D-Студия v2: Угловая гардеробная 1500×1090×2550 (3 планировки)</title>
 <style>
   :root {
     --background: #f6f4ef;
@@ -17,7 +17,7 @@
   * { box-sizing: border-box; }
   html, body { margin: 0; padding: 0; height: 100%; overflow: hidden; }
   body { background: var(--background); color: var(--foreground); font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
-  .studio-grid { display: grid; grid-template-columns: minmax(0, 1fr) 368px; height: 100vh; width: 100vw; }
+  .studio-grid { display: grid; grid-template-columns: minmax(0, 1fr) 374px; height: 100vh; width: 100vw; }
   @media (max-width: 960px) {
     html, body { overflow: auto; height: auto; }
     .studio-grid { grid-template-columns: 1fr; height: auto; }
@@ -56,7 +56,7 @@
     position: absolute; transform: translate(-50%, -50%); pointer-events: none;
     font: 600 11px/1 ui-monospace, SFMono-Regular, Menlo, monospace;
     padding: 3px 6px; border-radius: 5px; white-space: nowrap;
-    background: rgba(20, 22, 24, 0.86); color: #f6e7c8;
+    background: rgba(20, 22, 24, 0.88); color: #f6e7c8;
     border: 1px solid rgba(217, 168, 108, 0.6); box-shadow: 0 2px 6px rgba(0,0,0,.28);
   }
   .dim-badge.room { background: rgba(255, 252, 246, 0.94); color: #6e4118; border-color: rgba(155, 100, 48, 0.6); }
@@ -70,26 +70,22 @@
   .kpi-val { font-size: 14px; font-weight: 700; color: var(--primary); }
   .kpi-lbl { font-size: 10.5px; color: var(--muted-foreground); margin-top: 2px; }
   .hud-cap { position: absolute; left: 10px; bottom: 10px; padding: 5px 10px; border-radius: 7px; font-size: 11px; pointer-events: none; background: rgba(16,18,21,.78); color: #e7e5df; border: 1px solid rgba(255,255,255,.14); }
-  .var-pill-top { position: absolute; top: 10px; left: 10px; padding: 6px 12px; border-radius: 8px; font-size: 12px; font-weight: 600; pointer-events: none; background: rgba(18,22,20,.86); color: #f8f3e8; border: 1px solid rgba(217,168,108,.65); }
-  .tag-ok { display: inline-block; padding: 2px 6px; border-radius: 5px; font-size: 10.5px; font-weight: 600; background: #e8f3eb; color: #1e5b34; margin-right: 4px; }
-  .tag-warn { display: inline-block; padding: 2px 6px; border-radius: 5px; font-size: 10.5px; font-weight: 600; background: #fdf0df; color: #8a4b08; }
+  .var-pill-top { position: absolute; top: 10px; left: 10px; padding: 6px 12px; border-radius: 8px; font-size: 12px; font-weight: 600; pointer-events: none; background: rgba(18,22,20,.88); color: #f8f3e8; border: 1px solid rgba(217,168,108,.65); }
 </style>
 </head>
 <body>
 <div class="studio-grid">
-  <!-- LEFT: 3D VIEWPORT + TOOLBARS -->
   <div style="display:flex;flex-direction:column;min-width:0;min-height:0;height:100%;">
     <div class="bar">
       <div class="grp">
-        <span style="font-size:11px;font-weight:700;color:var(--primary);text-transform:uppercase;letter-spacing:.04em;">Вариант:</span>
-        <button class="btn-var active" data-var="v1">В1 · Г-шкаф 1400×1100</button>
-        <button class="btn-var" data-var="v2">В2 · Прямой 1400</button>
-        <button class="btn-var" data-var="v3">В3 · Гардеробная</button>
-        <button class="btn-var" data-var="v4">В4 · Широкий + Marshall</button>
+        <span style="font-size:11px;font-weight:700;color:var(--primary);text-transform:uppercase;letter-spacing:.04em;">Гардеробная 1500×1090:</span>
+        <button class="btn-var active" data-var="g1">Г1 · 2 яруса (2,42 м)</button>
+        <button class="btn-var" data-var="g2">Г2 · Куб WingLine (4,17 м³)</button>
+        <button class="btn-var" data-var="g3">Г3 · Комод + Пантограф</button>
       </div>
       <div class="grp">
         <button class="btn-pill active" data-cam="photo">Как на фото</button>
-        <button class="btn-pill" data-cam="front">Фронт</button>
+        <button class="btn-pill" data-cam="inside">Шаг внутрь</button>
         <button class="btn-pill" data-cam="iso">Изометрия</button>
         <button class="btn-pill" data-cam="plan">План 2D</button>
       </div>
@@ -97,26 +93,25 @@
 
     <div class="bar sub">
       <div class="grp">
-        <span style="color:var(--muted-foreground);font-weight:600;font-size:11px;">Фасады:</span>
+        <span style="color:var(--muted-foreground);font-weight:600;font-size:11px;">Двери:</span>
         <button class="btn-pill" data-door="0">Закрыто</button>
-        <button class="btn-pill active" data-door="0.65">Приоткрыть</button>
-        <button class="btn-pill" data-door="1">Открыть</button>
+        <button class="btn-pill active" data-door="0.92">Открыть</button>
         <button id="btn-hide-doors" class="btn-pill">Скрыть двери</button>
         <button id="btn-evminov" class="btn-pill active">Доска Евминова</button>
       </div>
       <div class="grp">
         <span style="color:var(--muted-foreground);font-size:11px;">Размеры:</span>
         <button class="btn-pill active" data-dim="off">Выкл</button>
-        <button class="btn-pill" data-dim="room">Зона 1400×1100</button>
-        <button class="btn-pill" data-dim="furn">Мебель</button>
+        <button class="btn-pill" data-dim="room">Границы</button>
+        <button class="btn-pill" data-dim="furn">Наполнение</button>
       </div>
     </div>
 
     <div class="viewport-wrap" id="stage">
       <canvas id="gl"></canvas>
       <div id="overlay"></div>
-      <div id="var-banner" class="var-pill-top">В1 · Г-образный встроенный шкаф 1400×1100×2550</div>
-      <div class="hud-cap">1 палец / ЛКМ — крутить 3D · 2 пальца / колесо — зум · кнопки справа — поворот</div>
+      <div id="var-banner" class="var-pill-top">Г1 · Пятиугольная 1500×1090×2550 · 2 яруса штанг (2,42 пог.м)</div>
+      <div class="hud-cap">1 палец / ЛКМ — крутить 3D · 2 пальца / колесо — зум · «Шаг внутрь» — обзор изнутри</div>
       <div class="orbit-pad" aria-label="Управление поворотом 3D">
         <button class="orbit-btn" data-orb="zoom_in" title="Приблизить">+</button>
         <button class="orbit-btn" data-orb="up" title="Выше">▲</button>
@@ -131,29 +126,28 @@
     </div>
   </div>
 
-  <!-- RIGHT: CONFIGURATOR RAIL -->
   <aside class="scroll-rail">
     <div>
-      <div style="text-transform:uppercase;letter-spacing:.06em;color:var(--primary);font-size:10.5px;font-weight:700;">Кабинет · Сравнение 4 концепций</div>
-      <h1 id="var-title" style="font-size:15px;font-weight:700;margin:3px 0 4px;">В1 · Г-образный шкаф 1400×1100</h1>
+      <div style="text-transform:uppercase;letter-spacing:.06em;color:var(--primary);font-size:10.5px;font-weight:700;">Развитие угловой гардеробной · 1500×1090</div>
+      <h1 id="var-title" style="font-size:15px;font-weight:700;margin:3px 0 4px;">Г1 · Пятиугольная · 2 яруса штанг</h1>
       <p id="var-desc" style="color:var(--muted-foreground);margin:0;line-height:1.42;font-size:11.5px;"></p>
     </div>
 
     <div class="kpi-grid">
-      <div class="card-sec" style="padding:7px 4px;"><div id="kpi-rod" class="kpi-val">1,30 м</div><div class="kpi-lbl">штанга (одежда)</div></div>
-      <div class="card-sec" style="padding:7px 4px;"><div id="kpi-gtr" class="kpi-val">3–4 шт.</div><div class="kpi-lbl">гитары в чехлах</div></div>
-      <div class="card-sec" style="padding:7px 4px;"><div id="kpi-vol" class="kpi-val">2,7 м³</div><div class="kpi-lbl">объём хранения</div></div>
+      <div class="card-sec" style="padding:7px 4px;"><div id="kpi-rod" class="kpi-val">2,42 м</div><div class="kpi-lbl">штанга (вешалки)</div></div>
+      <div class="card-sec" style="padding:7px 4px;"><div id="kpi-vol" class="kpi-val">3,47 м³</div><div class="kpi-lbl">объём хранения</div></div>
+      <div class="card-sec" style="padding:7px 4px;"><div id="kpi-gtr" class="kpi-val">3–4 шт.</div><div class="kpi-lbl">гитары + чемодан</div></div>
     </div>
 
     <div class="card-sec">
-      <div class="card-title">Плавное открытие дверей</div>
+      <div class="card-title">Живое открывание дверей</div>
       <div class="slider-row">
-        <span>Угол открывания фасадов</span>
-        <span id="lbl-door" style="font-family:monospace;color:var(--primary);font-weight:700;">65%</span>
-        <input id="sl-door" type="range" min="0" max="100" step="1" value="65">
+        <span id="lbl-door-type">Распашные диагональные (2×595 мм)</span>
+        <span id="lbl-door" style="font-family:monospace;color:var(--primary);font-weight:700;">92%</span>
+        <input id="sl-door" type="range" min="0" max="100" step="1" value="92">
       </div>
       <div style="margin-top:6px;font-size:10.5px;color:var(--muted-foreground);line-height:1.38;">
-        <b>Натяжной потолок h=2600:</b> все 4 корпуса самонесущие высотой <b>2550 мм</b> (чистый теневой зазор 50 мм, без нагрузки на потолок и без закладных).
+        Строго в границах <b>≤ 1500 × 1090 мм</b> · самонесущая крыша <b>2550 мм</b> (зазор 50 мм под натяжной потолок 2600) · турник справа и Marshall слева не трогаем.
       </div>
     </div>
 
@@ -161,7 +155,7 @@
       <div class="card-title">Цветовая палитра (3 варианта)</div>
       <div style="display:flex;flex-direction:column;gap:5px;">
         <button class="btn-pill active" style="text-align:left;display:flex;justify-content:space-between;" data-style="cashmere">
-          <span><span class="swatch" style="background:#d8cfc0"></span><b>Кашемир + Дуб (как прихожая)</b></span>
+          <span><span class="swatch" style="background:#d0c6b6"></span><b>Кашемир + Дуб (как прихожая)</b></span>
           <span style="opacity:.7;font-size:10.5px;">U702 + H1180</span>
         </button>
         <button class="btn-pill" style="text-align:left;display:flex;justify-content:space-between;" data-style="white">
@@ -184,12 +178,12 @@
       </div>
       <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:11px;color:var(--muted-foreground);">
         <span>Натяжной потолок (2600)</span>
-        <input id="ceil-slider" type="range" min="0" max="1" step="0.01" value="0.92" style="width:140px;accent-color:var(--primary);">
+        <input id="ceil-slider" type="range" min="0" max="1" step="0.01" value="0.90" style="width:140px;accent-color:var(--primary);">
       </div>
     </div>
 
     <div class="card-sec">
-      <div class="card-title">Плюсы и нюансы выбранного варианта</div>
+      <div class="card-title">Что и куда встаёт (проверено по габаритам)</div>
       <ul id="var-bullets" style="margin:0;padding-left:16px;color:var(--muted-foreground);line-height:1.45;font-size:11.2px;"></ul>
     </div>
   </aside>
@@ -213,12 +207,11 @@
       gl_Position = uMVP * wp;
     }
   `;
-
   const FS = `
     precision mediump float;
     varying vec3 vWorldPos; varying vec3 vWorldNorm; varying vec2 vUV;
     uniform vec3 uColor; uniform vec3 uEmissive; uniform float uRoughness; uniform float uMetal; uniform float uAlpha;
-    uniform float uTexMode; // 0=solid, 1=oak, 2=floor, 3=marshall_grille, 4=grip_green
+    uniform float uTexMode; // 0=solid, 1=oak, 2=floor, 3=marshall, 4=grip_green, 5=mirror
     uniform vec3 uCamPos; uniform vec3 uAmbient; uniform float uLedPower;
     uniform vec3 uLightPos[4]; uniform vec3 uLightCol[4]; uniform float uLightRad[4];
 
@@ -240,15 +233,17 @@
         return base * tone * grain * seam;
       }
       if (mode < 3.5) {
-        // Marshall amp black mesh + gold control panel
         if (uv.y > 0.78 && uv.y < 0.93 && uv.x > 0.06 && uv.x < 0.94) return vec3(0.76, 0.62, 0.28);
         if (uv.y > 0.54 && uv.y < 0.64 && uv.x > 0.30 && uv.x < 0.70) return vec3(0.92, 0.90, 0.84);
-        float weave = 0.88 + 0.12 * sin(uv.x * 160.0) * sin(uv.y * 160.0);
-        return base * weave;
+        return base * (0.88 + 0.12 * sin(uv.x * 160.0) * sin(uv.y * 160.0));
       }
-      // 4: Black-green camo grip tape on pull-up bar
-      float n = sin(wp.z * 55.0) * cos(wp.y * 80.0);
-      return n > -0.15 ? vec3(0.32, 0.72, 0.18) : vec3(0.08, 0.09, 0.10);
+      if (mode < 4.5) {
+        float n = sin(wp.z * 55.0) * cos(wp.y * 80.0);
+        return n > -0.15 ? vec3(0.32, 0.72, 0.18) : vec3(0.08, 0.09, 0.10);
+      }
+      vec3 refl = mix(vec3(0.74, 0.68, 0.60), vec3(0.88, 0.90, 0.92), smoothstep(0.1, 0.5, uv.y));
+      float diag = exp(-pow((uv.x * 0.85 - uv.y * 0.55 + 0.15) * 7.0, 2.0));
+      return refl + vec3(0.14) * diag;
     }
 
     void main() {
@@ -317,59 +312,45 @@
   function mat4Trans(tx,ty,tz){return new Float32Array([1,0,0,0,0,1,0,0,0,0,1,0,tx,ty,tz,1]);}
   function mat4Scale(sx,sy,sz){return new Float32Array([sx,0,0,0,0,sy,0,0,0,0,sz,0,0,0,0,1]);}
 
-  // Room coordinates (meters): corner is at (XR=2.60, z=0)
-  // Back wall: x = 0..2.60, z = 0 (marked 1400 mm zone = x 1.20..2.60)
-  // Right wall: x = 2.60, z = 0..2.40 (marked 1100 mm zone = z 0..1.10; pull-up bar at z = 1.12..1.95)
-  const R = { XR: 2.60, ZMAX: 2.45, H: 2.60, H_CORP: 2.550, ZONE_W: 1.40, ZONE_D: 1.10 };
-  const X0 = R.XR - R.ZONE_W; // 1.20
+  // Exact room corner: XR = 2.60, back wall zone = 1.500 m (x = 1.10 .. 2.60), right wall zone = 1.090 m (z = 0 .. 1.090)
+  const R = { XR: 2.60, ZMAX: 2.45, H: 2.60, H_CORP: 2.550, W: 1.500, D: 1.090 };
+  const X0 = R.XR - R.W; // 1.100
 
   const VARIANTS = {
-    v1: {
-      banner: 'В1 · Г-образный встроенный шкаф 1400 × 1100 × 2550',
-      title: 'В1 · Г-образный шкаф 1400 × 1100',
-      desc: 'Максимально использует размеченный угол до турника. Левое крыло (1400×600) — одежда на плечиках + ящики; правое крыло (450×500) — высокий вертикальный отсек под 3–4 гитары в чехлах и полки.',
-      rod: '1,30 м', gtr: '3–4 шт.', vol: '2,7 м³',
+    g1: {
+      banner: 'Г1 · Пятиугольная 1500×1090 · 2 яруса штанг (2,42 м) + антресоль 1 м²',
+      title: 'Г1 · Пятиугольная · 2 яруса штанг',
+      desc: 'Асимметричный скос (левый торец 600, правый 380 → широкий проём 1222 мм). Максимальная длина вешалок (2,42 пог.м) без сложной фурнитуры + огромная Г-антресоль 474 мм под синие ящики и пуф.',
+      rod: '2,42 м', vol: '3,47 м³', gtr: '3–4 + чемод.', doorType: '2 распашные диагональные (595 мм)',
       bullets: [
-        'Строго в границах 1400×1100 — турник справа (z > 1100) и Marshall слева остаются на местах.',
-        'Вся одежда (включая длинную 140 см) + 3–4 гитарных чехла полностью закрыты фасадами.',
-        'Распашные фасады до 2550 мм — 0 нагрузки на натяжной потолок.',
-        'Минус: занимает весь угол 1400×1100, визуально массивнее прямого варианта.'
+        '<b>Левый блок (960 мм):</b> 2 полных яруса штанг (1,92 м) — рубашки/куртки сверху + брюки/кофты снизу (35–40 плечиков).',
+        '<b>Правый угол (500 мм):</b> длинная одежда 145 см + <b>синий чемодан Samsonite</b> прямо под ней.',
+        '<b>Правая стена (380×514 мм):</b> 3–4 гитары в чехлах стоя + 3 полки над ними.',
+        '<b>Сверху:</b> сплошная Г-антресоль 1,0 м² (высота 474 мм) — 3 синих ящика, коробки и пуф.'
       ]
     },
-    v2: {
-      banner: 'В2 · Компактный прямой шкаф 1400 × 620 × 2550 (до турника +480 мм)',
-      title: 'В2 · Прямой шкаф 1400 × 620',
-      desc: 'Самый лёгкий и аккуратный вариант: встаёт строго вдоль задней стены, оставляя 480 мм чистого воздуха справа до турника. 3 распашные створки: одежда + вертикальный отсек под 2–3 гитары.',
-      rod: '0,90 м', gtr: '2–3 шт.', vol: '2,1 м³',
+    g2: {
+      banner: 'Г2 · Прямоугольный куб 1500×1090 · Гармошка WingLine · РЕКОРД 4,17 м³!',
+      title: 'Г2 · Куб-гардеробная · Гармошка WingLine',
+      desc: 'Не срезаем угол — сохраняем +0,7 м³ полезного объёма! 4 складные створки WingLine (по 364 мм) складываются книжкой по бокам, не бьют в доску Евминова и открывают 3 стены хранения сразу.',
+      rod: '1,94–2,44 м', vol: '4,17 м³', gtr: '4 гит. + 7 пол.', doorType: '4 складные WingLine (364 мм, вылет 36 см!)',
       bullets: [
-        'Максимум свободного пола и воздуха вокруг турника (+480 мм запаса справа).',
-        'Самый простой и недорогой конструктив (прямой корпус, быстрая сборка за 1 день).',
-        '3 створки по 464 мм: удобно открываются, не мешают доске Евминова.',
-        'Минус: меньше вместимость по одежде (0,9 м штанги vs 1,3 м в В1/В3/В4).'
+        '<b>Рекорд 4,17 м³ (+20% к скосу):</b> полноценная П-образная гардеробная с проходом 808×520 мм внутри!',
+        '<b>Задняя стена (1464 мм):</b> 5 ящиков + штанга сверху, 2-ярусная штанга по центру, длинная одежда + чемодан справа.',
+        '<b>Правая стена (420 мм):</b> 4 гитары (влезут даже жёсткие кейсы!) + 3 полки сверху.',
+        '<b>БОНУС — левая стена (240 мм):</b> 7 полок под кроссовки, педали, кабели, рюкзаки! + антресоль 1,25 м².'
       ]
     },
-    v3: {
-      banner: 'В3 · Угловая мини-гардеробная 1400 × 1100 × 2550 (диагональный вход)',
-      title: 'В3 · Угловая мини-гардеробная',
-      desc: 'Полноценная мини-комната хранения в углу 1400×1100 со скошенным входом (2 створки по 490 мм). Внутрь можно зайти на шаг: слева штанга 1350 мм и ящики, справа вертикальная стойка на 3–4 гитары и стеллаж.',
-      rod: '1,35 м', gtr: '3–4 шт.', vol: '3,3 м³',
+    g3: {
+      banner: 'Г3 · Пятиугольная 1500×1090 · Комод 880 мм + Лифт-пантограф под потолок',
+      title: 'Г3 · Комод 880 + Пантограф под потолок',
+      desc: 'Сохраняем лёгкий скошенный угол (проём 1186 мм), но задействуем всю высоту 2550 мм в 3 рабочих яруса: 5 широких ящиков внизу + штанга посередине + опускаемый пантограф под самым потолком!',
+      rod: '2,31 м', vol: '3,49 м³', gtr: '4 гит. + комод', doorType: '2 распашные диагональные (580 мм)',
       bullets: [
-        'Рекордный объём в габарите 1400×1100 (3,3 м³) — поместится и одежда, и все гитары, и чемодан/коробки.',
-        'Скошенный фасад смягчает угол комнаты и даёт удобный подход к турнику справа.',
-        'Самонесущий короб с собственной крышей на 2550 мм — натяжной потолок не трогаем.',
-        'Минус: сложнее в раскрое (косой рез крыши/дна и петли под 45°), дороже В2.'
-      ]
-    },
-    v4: {
-      banner: 'В4 · Широкий шкаф 2150 × 620 × 2550 + открытая дубовая ниша Marshall',
-      title: 'В4 · Широкий шкаф + витрина Marshall',
-      desc: 'Объединяем шкаф (1400 мм) и музыкальную зону слева (+750 мм) в одну дизайнерскую стену вдоль задней стены! Стек Marshall и гитары встроены в подсвеченную дубовую нишу, а правая стена до турника 100% свободна.',
-      rod: '1,35 м', gtr: '3–4 + стек', vol: '3,3 м³',
-      bullets: [
-        'Идеальная архитектура кабинета: нет «отдельного шкафа и кучи техники рядом» — единый монолит.',
-        'Полные 1,35 м штанги под одежду + открытая тёплая дубовая ниша с LED под стек Marshall, гитары и педали.',
-        'Правая стена до турника полностью свободна (+480 мм воздуха).',
-        'Условие: нужно домерить свободную длину задней стены влево от угла (нужно ≥ 2100–2200 мм).'
+        '<b>5 широких ящиков (850 мм):</b> заменяют полноценный комод под футболки, бельё, трикотаж и аксессуары.',
+        '<b>Средний + верхний ярус (880×2 = 1,76 м):</b> штанга на уровне груди + <b>мебельный лифт-пантограф</b> (опускается за ручку, никаких табуреток!).',
+        '<b>Правый угол (550 мм):</b> длинная одежда 145 см + синий чемодан внизу + полка.',
+        '<b>Правая стена (420 мм):</b> 4 гитары с разделителями + 3 полки + верхний бокс.'
       ]
     }
   };
@@ -380,23 +361,23 @@
     graphite: { facade: [0.20, 0.22, 0.25], carcass: [0.24, 0.26, 0.29], oak: [0.68, 0.49, 0.31], frame: [0.05, 0.05, 0.06], led: [1.40, 0.98, 0.48] },
   };
   const LIGHTS = {
-    day:     { bg:[0.82,0.84,0.86], amb:[0.54,0.55,0.56], ledPower:0.75, pos:[0.95,2.40,2.30, 1.85,2.25,0.45, 0.85,1.80,0.45, 2.25,1.80,0.95], col:[0.86,0.84,0.80, 0.85,0.72,0.52, 0.90,0.72,0.44, 0.80,0.66,0.44], rad:[5.8,2.4,2.0,2.0] },
-    evening: { bg:[0.11,0.12,0.14], amb:[0.38,0.36,0.34], ledPower:1.15, pos:[0.95,2.40,2.30, 1.85,2.25,0.45, 0.85,1.80,0.45, 2.25,1.80,0.95], col:[0.95,0.82,0.65, 1.15,0.86,0.48, 1.20,0.86,0.46, 1.05,0.78,0.44], rad:[4.6,2.8,2.6,2.4] },
-    night:   { bg:[0.06,0.07,0.08], amb:[0.15,0.15,0.17], ledPower:1.45, pos:[0.95,2.40,2.30, 1.85,2.25,0.45, 0.85,1.80,0.45, 2.25,1.80,0.95], col:[0.22,0.18,0.14, 1.05,0.72,0.36, 1.15,0.78,0.38, 0.98,0.68,0.34], rad:[3.2,2.6,2.6,2.4] },
+    day:     { bg:[0.82,0.84,0.86], amb:[0.54,0.55,0.56], ledPower:0.85, pos:[0.95,2.40,2.30, 1.85,2.25,0.45, 1.45,1.80,0.45, 2.25,1.80,0.95], col:[0.86,0.84,0.80, 0.90,0.75,0.52, 0.90,0.72,0.44, 0.85,0.70,0.46], rad:[5.8,2.6,2.2,2.2] },
+    evening: { bg:[0.11,0.12,0.14], amb:[0.38,0.36,0.34], ledPower:1.20, pos:[0.95,2.40,2.30, 1.85,2.25,0.45, 1.45,1.80,0.45, 2.25,1.80,0.95], col:[0.95,0.82,0.65, 1.15,0.86,0.48, 1.20,0.86,0.46, 1.05,0.78,0.44], rad:[4.6,2.8,2.6,2.4] },
+    night:   { bg:[0.06,0.07,0.08], amb:[0.15,0.15,0.17], ledPower:1.45, pos:[0.95,2.40,2.30, 1.85,2.25,0.45, 1.45,1.80,0.45, 2.25,1.80,0.95], col:[0.22,0.18,0.14, 1.05,0.72,0.36, 1.15,0.78,0.38, 0.98,0.68,0.34], rad:[3.2,2.6,2.6,2.4] },
   };
 
   const state = {
-    variant: 'v1', style: 'cashmere', light: 'day',
-    doorTgt: 0.65, doorCur: 0.65, hideDoors: false, showEvminov: true,
-    dimMode: 'off', ceilAlpha: 0.92, ortho: false, spin: false
+    variant: 'g1', style: 'cashmere', light: 'day',
+    doorTgt: 0.92, doorCur: 0.92, hideDoors: false, showEvminov: true,
+    dimMode: 'off', ceilAlpha: 0.90, ortho: false, spin: false
   };
 
-  const cam = { yaw:-0.62, pitch:0.22, dist:3.35, tx:1.72, ty:1.22, tz:0.62, tYaw:-0.62, tPitch:0.22, tDist:3.35, tTx:1.72, tTy:1.22, tTz:0.62, fov:56, tFov:56 };
+  const cam = { yaw:-0.52, pitch:0.18, dist:3.25, tx:1.78, ty:1.24, tz:0.62, tYaw:-0.52, tPitch:0.18, tDist:3.25, tTx:1.78, tTy:1.24, tTz:0.62, fov:56, tFov:56 };
   const PRESETS = {
-    photo: { yaw:-0.62, pitch:0.20, dist:3.35, tx:1.72, ty:1.22, tz:0.62, fov:56, ortho:false, ceil:0.92 },
-    front: { yaw:-0.08, pitch:0.08, dist:3.20, tx:1.58, ty:1.25, tz:0.50, fov:54, ortho:false, ceil:0.92 },
-    iso:   { yaw:-0.68, pitch:0.66, dist:4.65, tx:1.58, ty:0.95, tz:0.75, fov:44, ortho:false, ceil:0.00 },
-    plan:  { yaw: 0.00, pitch:1.55, dist:5.50, tx:1.55, ty:0.00, tz:1.05, fov:40, ortho:true,  ceil:0.00 },
+    photo:  { yaw:-0.52, pitch:0.18, dist:3.25, tx:1.78, ty:1.24, tz:0.62, fov:56, ortho:false, ceil:0.90 },
+    inside: { yaw:-0.32, pitch:0.06, dist:1.65, tx:1.92, ty:1.22, tz:0.42, fov:68, ortho:false, ceil:0.90 },
+    iso:    { yaw:-0.65, pitch:0.68, dist:4.45, tx:1.72, ty:0.92, tz:0.68, fov:44, ortho:false, ceil:0.00 },
+    plan:   { yaw: 0.00, pitch:1.55, dist:5.10, tx:1.68, ty:0.00, tz:0.95, fov:40, ortho:true,  ceil:0.00 },
   };
 
   function setVariant(v) {
@@ -406,12 +387,12 @@
     document.getElementById('var-title').textContent = info.title;
     document.getElementById('var-desc').textContent = info.desc;
     document.getElementById('kpi-rod').textContent = info.rod;
-    document.getElementById('kpi-gtr').textContent = info.gtr;
     document.getElementById('kpi-vol').textContent = info.vol;
+    document.getElementById('kpi-gtr').textContent = info.gtr;
+    document.getElementById('lbl-door-type').textContent = info.doorType;
     document.getElementById('var-bullets').innerHTML = info.bullets.map(b => `<li>${b}</li>`).join('');
     document.querySelectorAll('[data-var]').forEach(b => b.classList.toggle('active', b.dataset.var === v));
   }
-
   function goPreset(name) {
     const p = PRESETS[name]; if (!p) return;
     cam.tYaw=p.yaw; cam.tPitch=p.pitch; cam.tDist=p.dist; cam.tTx=p.tx; cam.tTy=p.ty; cam.tTz=p.tz; cam.tFov=p.fov;
@@ -433,49 +414,61 @@
     gl.drawArrays(gl.TRIANGLES,0,36);
   }
 
-  // Draw hinged door rotating around vertical hinge axis (hx, hz)
-  // baseAngle: direction door extends from hinge when closed (0 = +X, PI/2 = -Z, etc.)
-  // swingAngle: rotation added as door opens (radians)
-  function drawHingedDoor(hx, hz, y0, y1, width, thick, baseAngle, swingAngle, col, handleCol, handleSide=1) {
+  function drawHingedDoor(hx, hz, y0, y1, width, thick, baseAngle, swingAngle, col, handleCol, handleSide=1, mirrorInner=false) {
     const ang = baseAngle + swingAngle;
     const cx = hx + Math.cos(ang) * (width * 0.5);
     const cz = hz - Math.sin(ang) * (width * 0.5);
     const cy = (y0 + y1) * 0.5, sy = y1 - y0;
     drawTBox(mat4TRS(cx, cy, cz, ang, width - 0.004, sy, thick), col, { rough: 0.48 });
-    // Slim vertical black handle near free edge
+    if (mirrorInner) {
+      const mOff = (thick * 0.5 + 0.003) * (-handleSide);
+      drawTBox(mat4TRS(cx + Math.sin(ang)*mOff, cy, cz + Math.cos(ang)*mOff, ang, width - 0.07, sy - 0.22, 0.005), [0.82,0.85,0.88], { tex:5, rough:0.08, metal:0.9 });
+    }
     const hDist = width - 0.042;
     const nx = Math.sin(ang) * (thick * 0.5 + 0.010) * handleSide;
     const nz = Math.cos(ang) * (thick * 0.5 + 0.010) * handleSide;
-    const hpx = hx + Math.cos(ang) * hDist + nx;
-    const hpz = hz - Math.sin(ang) * hDist + nz;
-    drawTBox(mat4TRS(hpx, y0 + 1.05, hpz, ang, 0.014, 0.42, 0.016), handleCol, { rough: 0.30, metal: 0.65 });
+    drawTBox(mat4TRS(hx + Math.cos(ang)*hDist + nx, y0 + 1.05, hz - Math.sin(ang)*hDist + nz, ang, 0.014, 0.42, 0.016), handleCol, { rough: 0.30, metal: 0.65 });
+  }
+
+  // Animated Bi-Fold WingLine door pair (2 leaves hinged together, folding cleanly outward!)
+  function drawBiFoldPair(hx, hz, y0, y1, leafW, thick, dirX, openK, col, handleCol) {
+    // dirX = +1 (left pair hinged at X0 extending +X), -1 (right pair hinged at XR extending -X)
+    const theta = openK * 1.42; // 0 = flat closed, ~81 deg = neatly folded!
+    const a1 = dirX > 0 ? -theta : (Math.PI + theta);
+    const jx = hx + Math.cos(a1) * leafW;
+    const jz = hz - Math.sin(a1) * leafW;
+    // Leaf 1
+    drawTBox(mat4TRS((hx+jx)/2, (y0+y1)/2, (hz+jz)/2, a1, leafW - 0.004, y1-y0, thick), col, { rough: 0.48 });
+    // Leaf 2 bends back toward z = hz
+    const a2 = dirX > 0 ? theta : (Math.PI - theta);
+    const ex = jx + Math.cos(a2) * leafW;
+    const ez = jz - Math.sin(a2) * leafW;
+    drawTBox(mat4TRS((jx+ex)/2, (y0+y1)/2, (jz+ez)/2, a2, leafW - 0.004, y1-y0, thick), col, { rough: 0.48 });
+    // Handle near fold joint
+    drawTBox(mat4TRS(jx, y0 + 1.05, jz + 0.015, 0, 0.014, 0.38, 0.016), handleCol, { rough: 0.30, metal: 0.65 });
   }
 
   const COAT_COLS = [[0.14,0.16,0.20],[0.20,0.27,0.38],[0.12,0.13,0.15],[0.36,0.38,0.40],[0.26,0.32,0.28],[0.52,0.45,0.38],[0.18,0.21,0.28],[0.68,0.52,0.42]];
-  function drawClothes(x0, x1, yRod, zCenter, count, longLast=false) {
+  function drawClothes(x0, x1, yRod, zCenter, count, dropLen=0.80, longCol=false) {
     drawBox(x0, x1, yRod-0.010, yRod+0.010, zCenter-0.010, zCenter+0.010, [0.15,0.15,0.16], {rough:0.3,metal:0.7});
-    const step = (x1 - x0 - 0.08) / Math.max(1, count);
+    const step = (x1 - x0 - 0.06) / Math.max(1, count);
     for (let i = 0; i < count; i++) {
-      const cx = x0 + 0.05 + i * step + step * 0.45;
-      const isLong = longLast && i >= count - 2;
-      const hLen = isLong ? 1.32 : (0.78 + (i % 3) * 0.07);
-      const col = isLong ? [0.68, 0.49, 0.38] : COAT_COLS[i % COAT_COLS.length];
-      drawBox(cx-0.036, cx+0.036, Math.max(0.14, yRod - hLen), yRod - 0.02, zCenter-0.21, zCenter+0.21, col, {rough:0.9});
+      const cx = x0 + 0.035 + i * step + step * 0.45;
+      const hLen = dropLen - (i % 3) * 0.04;
+      const col = (longCol && i === count - 1) ? [0.68, 0.49, 0.38] : COAT_COLS[i % COAT_COLS.length];
+      drawBox(cx-0.032, cx+0.032, Math.max(0.06, yRod - hLen), yRod - 0.02, zCenter-0.21, zCenter+0.21, col, {rough:0.9});
     }
   }
-
   function drawGuitarCase(cx, yBot, cz, rotY=0, tone=0) {
     const col = tone === 0 ? [0.12,0.13,0.15] : (tone === 1 ? [0.16,0.19,0.24] : [0.22,0.17,0.14]);
-    // Lower body
-    drawTBox(mat4TRS(cx, yBot+0.28, cz, rotY, 0.11, 0.56, 0.38), col, {rough:0.78});
-    // Neck case
-    drawTBox(mat4TRS(cx, yBot+0.82, cz, rotY, 0.09, 0.56, 0.18), col, {rough:0.78});
-    // Accent pocket
-    drawTBox(mat4TRS(cx+0.055*Math.cos(rotY), yBot+0.34, cz-0.055*Math.sin(rotY), rotY, 0.02, 0.24, 0.22), [0.24,0.26,0.30], {rough:0.85});
+    drawTBox(mat4TRS(cx, yBot+0.28, cz, rotY, 0.10, 0.56, 0.36), col, {rough:0.78});
+    drawTBox(mat4TRS(cx, yBot+0.82, cz, rotY, 0.08, 0.56, 0.17), col, {rough:0.78});
   }
-
+  function drawBlueSuitcase(cx, yBot, cz) {
+    drawBox(cx-0.16, cx+0.16, yBot+0.04, yBot+0.72, cz-0.22, cz+0.22, [0.10,0.28,0.68], {rough:0.42});
+    drawBox(cx-0.05, cx+0.05, yBot+0.72, yBot+0.77, cz-0.10, cz+0.10, [0.78,0.80,0.82], {rough:0.3,metal:0.7});
+  }
   function drawMarshallStack(cx, cz) {
-    // 3-tier Marshall mini stack (~380 wide × 320 deep × 920 tall)
     drawBox(cx-0.19, cx+0.19, 0.00, 0.34, cz-0.16, cz+0.16, [0.10,0.10,0.11], {tex:3,rough:0.65});
     drawBox(cx-0.19, cx+0.19, 0.35, 0.69, cz-0.16, cz+0.16, [0.10,0.10,0.11], {tex:3,rough:0.65});
     drawBox(cx-0.18, cx+0.18, 0.70, 0.90, cz-0.15, cz+0.15, [0.10,0.10,0.11], {tex:3,rough:0.55});
@@ -483,257 +476,212 @@
 
   function renderScene(eye) {
     const st = STYLES[state.style];
-    const { XR, ZMAX, H, H_CORP } = R;
+    const { XR, ZMAX, H, H_CORP, D } = R;
     const T = 0.12, t = 0.018;
     const wallCol = [0.95, 0.94, 0.91], ceilCol = [0.97, 0.97, 0.96], floorCol = [0.74, 0.60, 0.45];
-    const plinthCol = [0.96, 0.96, 0.95];
     const oak = st.oak, carc = st.carcass, fac = st.facade, blk = st.frame, led = st.led;
+    const blueBox = [0.16, 0.34, 0.60], neutBox = [0.84, 0.80, 0.74];
     const openK = state.doorCur;
 
-    // Floor (warm oak laminate)
+    // Floor & auto-hiding walls
     drawBox(-0.1, XR+T, -0.04, 0, -T, ZMAX, floorCol, {tex:2,rough:0.52});
-
-    // Back wall (auto-hides from rear)
     if (!eye || eye[2] > -0.05) {
       drawBox(-0.1, XR+T, 0, H, -T, 0, wallCol, {rough:0.92});
-      drawBox(-0.1, XR, 0, 0.075, 0, 0.015, plinthCol, {rough:0.7});
+      drawBox(-0.1, XR, 0, 0.075, 0, 0.015, [0.96,0.96,0.95], {rough:0.7});
     }
-    // Right wall (auto-hides from right)
     if (!eye || eye[0] < XR + 0.05) {
       drawBox(XR, XR+T, 0, H, -T, ZMAX, wallCol, {rough:0.92});
-      drawBox(XR-0.015, XR, 0, 0.075, 0, ZMAX, plinthCol, {rough:0.7});
+      drawBox(XR-0.015, XR, 0, 0.075, 0, ZMAX, [0.96,0.96,0.95], {rough:0.7});
     }
 
-    // Wall-mounted PULL-UP BAR (турник) on right wall starting at z = 1.12 m (H = 1.56 m)
-    const barY = 1.56, barZ0 = 1.12, barZ1 = 1.96;
-    drawBox(XR-0.46, XR-0.42, barY-0.018, barY+0.018, barZ0, barZ1, [0.22,0.65,0.16], {tex:4,rough:0.5});
-    // Two white wall brackets + diagonal braces
+    // Wall-mounted PULL-UP BAR on right wall (strictly z >= 1.12 m)
+    const barY = 1.56;
+    drawBox(XR-0.46, XR-0.42, barY-0.018, barY+0.018, 1.12, 1.96, [0.22,0.65,0.16], {tex:4,rough:0.5});
     [1.30, 1.82].forEach(bz => {
       drawBox(XR-0.025, XR, barY-0.28, barY+0.06, bz-0.025, bz+0.025, [0.92,0.92,0.93], {rough:0.45});
       drawBox(XR-0.44, XR, barY-0.02, barY+0.02, bz-0.018, bz+0.018, [0.92,0.92,0.93], {rough:0.45});
-      // Diagonal brace
       const m = mat4Mul(mat4Trans(XR-0.22, barY-0.13, bz), mat4Mul(new Float32Array([0.82,-0.57,0,0, 0.57,0.82,0,0, 0,0,1,0, 0,0,0,1]), mat4Scale(0.36, 0.025, 0.022)));
       drawTBox(m, [0.90,0.90,0.92], {rough:0.45});
     });
-    // Hanging Glisson traction sling under right bracket
     drawBox(XR-0.40, XR-0.37, barY-0.55, barY-0.02, 1.80, 1.83, [0.18,0.18,0.20], {rough:0.8});
     drawBox(XR-0.44, XR-0.33, barY-0.78, barY-0.55, 1.72, 1.90, [0.58,0.18,0.22], {rough:0.88});
 
-    // Subtle zone floor marker (1400 × 1100 outline)
-    drawBox(X0, XR, 0.001, 0.004, 1.095, 1.105, [0.85,0.62,0.22], {rough:0.5});
-    drawBox(X0-0.005, X0+0.005, 0.001, 0.004, 0, 1.105, [0.85,0.62,0.22], {rough:0.5});
-
-    // Evminov wooden board hanging on ceiling rope (toggleable)
+    // Marshall mini-stack cleanly outside on the left (x = 0.65)
+    drawMarshallStack(0.68, 0.22);
+    drawBox(0.18, 0.78, 0.0, 0.13, 0.60, 0.90, [0.58,0.82,0.16], {rough:0.6});
     if (state.showEvminov) {
-      drawBox(0.92, 0.932, 0.72, H, 1.62, 1.632, [0.92,0.91,0.88], {rough:0.8});
-      const mBoard = mat4Mul(mat4Trans(0.82, 0.42, 1.85), mat4Mul(mat4RotX(0.42), mat4Scale(0.28, 0.035, 1.45)));
-      drawTBox(mBoard, [0.82,0.62,0.34], {tex:1,rough:0.48});
+      drawBox(0.88, 0.892, 0.72, H, 1.68, 1.692, [0.92,0.91,0.88], {rough:0.8});
+      drawTBox(mat4Mul(mat4Trans(0.78, 0.42, 1.90), mat4Mul(mat4RotX(0.42), mat4Scale(0.28, 0.035, 1.45))), [0.82,0.62,0.34], {tex:1,rough:0.48});
     }
 
-    // Marshall mini-stack: outside on left for V1/V2/V3, BUILT-IN inside oak niche for V4!
-    if (state.variant !== 'v4') {
-      drawMarshallStack(0.76, 0.22);
-      // Green fitness step next to Marshall
-      drawBox(0.22, 0.86, 0.0, 0.13, 0.56, 0.86, [0.58,0.82,0.16], {rough:0.6});
-    }
+    // Subtle floor zone outline (1500 × 1090)
+    drawBox(X0, XR, 0.001, 0.004, D, D+0.008, [0.85,0.62,0.22], {rough:0.5});
+    drawBox(X0-0.008, X0, 0.001, 0.004, 0, D+0.008, [0.85,0.62,0.22], {rough:0.5});
 
     // =========================================================================
-    // VARIANT 1: L-SHAPED BUILT-IN WARDROBE 1400 × 1100 × 2550
+    // G1: ASYMMETRIC PENTAGON 1500 × 1090 — 2-TIER HANGING (2.42 m) + MEZZANINE
     // =========================================================================
-    if (state.variant === 'v1') {
-      const dBack = 0.600, wRight = 0.450, xJunc = XR - wRight; // 2.150
-      // Back wing carcass (x = 1.20 .. 2.60, z = 0 .. 0.60)
-      drawBox(X0, X0+t, 0, H_CORP, 0, dBack, carc);
-      drawBox(XR-t, XR, 0, H_CORP, 0, 1.090, carc);
-      drawBox(X0, XR, 0, 0.080, 0, dBack, carc); // plinth
-      drawBox(X0, XR, H_CORP-t, H_CORP, 0, dBack, carc); // top
-      drawBox(X0+t, XR-t, 0.080, H_CORP-t, 0, 0.010, oak, {tex:1}); // oak back
-      // Divider inside back wing at x = 1.72
-      drawBox(1.72, 1.72+t, 0.080, 2.04, 0.01, dBack-0.02, oak, {tex:1});
-      // Mezzanine shelf at y = 2.04
-      drawBox(X0+t, XR-t, 2.04, 2.04+t, 0.01, dBack-0.01, oak, {tex:1});
-      // Left bay (x = 1.22..1.72): 3 drawers + short shirts rail
-      for (let i=0; i<3; i++) drawBox(X0+0.03, 1.71, 0.10+i*0.21, 0.29+i*0.21, 0.05, dBack-0.04, oak, {tex:1});
-      drawBox(X0+t, 1.72, 0.74, 0.76, 0.01, dBack-0.02, oak, {tex:1});
-      drawClothes(X0+0.03, 1.71, 1.94, 0.30, 5, false);
-      // Right-corner bay (x = 1.74..2.56): long clothes rail into corner!
-      drawClothes(1.75, 2.48, 1.94, 0.30, 6, true);
-      // LED strip under mezzanine
-      drawBox(X0+0.04, XR-0.06, 2.028, 2.04, dBack-0.08, dBack-0.05, [1,0.94,0.82], {emissive:led});
-
-      // Right wing (guitar & shelves tower: x = 2.15..2.60, z = 0.60..1.09)
-      drawBox(xJunc, XR, 0, 0.080, dBack, 1.090, carc);
-      drawBox(xJunc, XR, H_CORP-t, H_CORP, dBack, 1.090, carc);
-      drawBox(xJunc, XR, 0, H_CORP, 1.090-t, 1.090, fac); // exposed end panel facing pull-up bar!
-      // Shelf above guitars at y = 1.32 and y = 1.68 and y = 2.04
-      [1.32, 1.68, 2.04].forEach(sy => drawBox(xJunc+0.02, XR-t, sy, sy+t, dBack+0.01, 1.090-t, oak, {tex:1}));
-      // 3 vertical guitar gig bags facing left (-X)!
-      drawGuitarCase(2.36, 0.085, 0.72, Math.PI/2, 0);
-      drawGuitarCase(2.36, 0.085, 0.86, Math.PI/2, 1);
-      drawGuitarCase(2.36, 0.085, 1.00, Math.PI/2, 2);
-      // Boxes on upper shelves
-      drawBox(2.20, 2.54, 1.34, 1.60, 0.66, 1.02, [0.18,0.34,0.58], {rough:0.7});
-      drawBox(2.20, 2.54, 2.06, 2.42, 0.66, 1.02, [0.84,0.80,0.74], {rough:0.85});
-      drawBox(1.30, 1.72, 2.06, 2.46, 0.08, 0.50, [0.18,0.34,0.58], {rough:0.7});
-      drawBox(1.80, 2.38, 2.06, 2.46, 0.08, 0.50, [0.82,0.79,0.74], {rough:0.85});
-      // Vertical LED in guitar bay
-      drawBox(xJunc+0.02, xJunc+0.035, 0.14, 1.98, 1.05, 1.065, [1,0.94,0.82], {emissive:led});
-
-      if (!state.hideDoors) {
-        const wD = (xJunc - X0) * 0.5; // 0.475 m each
-        // Left door hinged at X0 (opens left)
-        drawHingedDoor(X0, dBack+0.010, 0.02, H_CORP, wD, 0.018, 0, -openK * 1.45, fac, blk, 1);
-        // Middle door hinged at xJunc (opens right toward corner, limited 75 deg so clean)
-        drawHingedDoor(xJunc, dBack+0.010, 0.02, H_CORP, wD, 0.018, Math.PI, openK * 1.25, fac, blk, -1);
-        // Guitar wing door hinged at (xJunc, 1.090), facing -X, opens toward +Z
-        drawHingedDoor(xJunc-0.010, 1.090, 0.02, H_CORP, 1.090 - dBack, 0.018, Math.PI/2, -openK * 1.35, fac, blk, -1);
-      }
-    }
-
-    // =========================================================================
-    // VARIANT 2: STRAIGHT COMPACT WARDROBE 1400 × 620 × 2550
-    // =========================================================================
-    if (state.variant === 'v2') {
-      const D = 0.620;
-      const xDiv1 = X0 + 0.466, xDiv2 = X0 + 0.933;
-      drawBox(X0, X0+t, 0, H_CORP, 0, D, fac);
-      drawBox(XR-t, XR, 0, H_CORP, 0, D, carc);
-      drawBox(X0, XR, 0, 0.080, 0, D, carc);
-      drawBox(X0, XR, H_CORP-t, H_CORP, 0, D, carc);
-      drawBox(X0+t, XR-t, 0.080, H_CORP-t, 0, 0.010, oak, {tex:1});
-      // Vertical divider separating Guitar Bay (left 466) and Wardrobe (right 934)
-      drawBox(xDiv1, xDiv1+t, 0.080, 2.04, 0.01, D-0.02, oak, {tex:1});
-      drawBox(X0+t, XR-t, 2.04, 2.04+t, 0.01, D-0.01, oak, {tex:1});
-      // Left 466 mm bay: 2-3 vertical guitars + 2 shelves above
-      drawGuitarCase(X0+0.12, 0.085, 0.30, 0, 0);
-      drawGuitarCase(X0+0.25, 0.085, 0.30, 0, 1);
-      drawGuitarCase(X0+0.38, 0.085, 0.30, 0, 2);
-      [1.34, 1.68].forEach(sy => drawBox(X0+t, xDiv1, sy, sy+t, 0.01, D-0.02, oak, {tex:1}));
-      // Right 934 mm bay: clothes rail + 3 drawers on left half + long dress space on right half
-      drawBox(xDiv2, xDiv2+t, 0.080, 0.76, 0.01, D-0.02, oak, {tex:1});
-      for (let i=0; i<3; i++) drawBox(xDiv1+0.03, xDiv2-0.01, 0.10+i*0.21, 0.29+i*0.21, 0.05, D-0.04, oak, {tex:1});
-      drawBox(xDiv1+t, xDiv2, 0.74, 0.76, 0.01, D-0.02, oak, {tex:1});
-      drawClothes(xDiv1+0.04, XR-0.04, 1.94, 0.31, 7, true);
-      // Boxes in mezzanine
-      drawBox(X0+0.04, X0+0.44, 2.06, 2.46, 0.08, 0.52, [0.18,0.34,0.58], {rough:0.7});
-      drawBox(xDiv1+0.05, XR-0.06, 2.06, 2.46, 0.08, 0.52, [0.84,0.80,0.74], {rough:0.85});
-      drawBox(X0+0.04, XR-0.04, 2.028, 2.04, D-0.08, D-0.05, [1,0.94,0.82], {emissive:led});
-
-      if (!state.hideDoors) {
-        const wD = 1.40 / 3;
-        drawHingedDoor(X0, D+0.010, 0.02, H_CORP, wD, 0.018, 0, -openK * 1.45, fac, blk, 1);
-        drawHingedDoor(X0+wD, D+0.010, 0.02, H_CORP, wD, 0.018, 0, -openK * 1.25, fac, blk, 1);
-        drawHingedDoor(XR, D+0.010, 0.02, H_CORP, wD, 0.018, Math.PI, openK * 1.45, fac, blk, -1);
-      }
-    }
-
-    // =========================================================================
-    // VARIANT 3: CORNER WALK-IN MINI-WARDROBE 1400 × 1100 × 2550 (DIAGONAL ENTRY)
-    // =========================================================================
-    if (state.variant === 'v3') {
-      const zSide = 0.550, xFront = 2.050; // diagonal from (1.20, 0.55) to (2.05, 1.10)
-      // Side walls of self-supporting walk-in box
-      drawBox(X0, X0+t, 0, H_CORP, 0, zSide, fac);
-      drawBox(xFront, XR, 0, H_CORP, 1.090-t, 1.090, fac);
-      // Roof (2 overlapping rectangles approximating beveled corner roof)
-      drawBox(X0, XR, H_CORP-t, H_CORP, 0, zSide, carc);
-      drawBox(xFront, XR, H_CORP-t, H_CORP, zSide, 1.090, carc);
-      // Diagonal top header beam connecting (1.20, 0.55) to (2.05, 1.10)
-      const diagDx = xFront - X0, diagDz = 1.090 - zSide;
-      const diagLen = Math.hypot(diagDx, diagDz); // ~1.007 m
-      const diagAng = Math.atan2(-diagDz, diagDx); // negative angle in our TRS convention
-      drawTBox(mat4TRS((X0+xFront)/2, H_CORP-0.035, (zSide+1.090)/2, diagAng, diagLen, 0.07, 0.04), fac, {rough:0.5});
-
-      // Oak back & right interior lining
+    if (state.variant === 'g1') {
+      const zL = 0.600, xR = XR - 0.380; // 2.220 -> diag = 1222 mm!
+      drawBox(X0, X0+t, 0, H_CORP, 0, zL, fac);
+      drawBox(xR, XR, 0, H_CORP, D-t, D, fac);
+      drawBox(X0, XR, H_CORP-t, H_CORP, 0, zL, carc);
+      drawBox(xR, XR, H_CORP-t, H_CORP, zL, D, carc);
+      const dDx = xR - X0, dDz = D - zL, dLen = Math.hypot(dDx, dDz), dAng = Math.atan2(-dDz, dDx);
+      drawTBox(mat4TRS((X0+xR)/2, H_CORP-0.032, (zL+D)/2, dAng, dLen, 0.065, 0.035), fac, {rough:0.5});
+      // Oak lining
       drawBox(X0+t, XR-t, 0.01, H_CORP-t, 0, 0.012, oak, {tex:1});
-      drawBox(XR-0.012, XR, 0.01, H_CORP-t, 0, 1.090-t, oak, {tex:1});
-      // Back wall inside: full 1.35 m clothes rail + drawers + mezzanine!
-      drawBox(X0+t, XR-t, 2.04, 2.04+t, 0.01, 0.50, oak, {tex:1});
-      for (let i=0; i<3; i++) drawBox(X0+0.04, X0+0.60, 0.04+i*0.21, 0.23+i*0.21, 0.04, 0.46, oak, {tex:1});
-      drawBox(X0+0.03, X0+0.62, 0.68, 0.70, 0.01, 0.48, oak, {tex:1});
-      drawClothes(X0+0.04, XR-0.06, 1.94, 0.28, 10, true);
-      // Right wall inside (z = 0.52..1.06, x = 2.16..2.58): 3-4 guitars + upper shelves + L-mezzanine!
-      drawBox(2.14, XR-t, 2.04, 2.04+t, 0.50, 1.07, oak, {tex:1});
-      [1.32, 1.68].forEach(sy => drawBox(2.18, XR-t, sy, sy+t, 0.52, 1.07, oak, {tex:1}));
-      drawGuitarCase(2.38, 0.02, 0.62, Math.PI/2, 0);
-      drawGuitarCase(2.38, 0.02, 0.76, Math.PI/2, 1);
-      drawGuitarCase(2.38, 0.02, 0.90, Math.PI/2, 2);
-      drawGuitarCase(2.38, 0.02, 1.02, Math.PI/2, 0);
-      // Boxes on mezzanine
-      drawBox(X0+0.06, X0+0.55, 2.06, 2.46, 0.06, 0.46, [0.18,0.34,0.58], {rough:0.7});
-      drawBox(X0+0.62, XR-0.08, 2.06, 2.46, 0.06, 0.46, [0.84,0.80,0.74], {rough:0.85});
-      // Bright interior LED strips
-      drawBox(X0+0.04, XR-0.06, 2.028, 2.04, 0.44, 0.47, [1,0.94,0.82], {emissive:led});
-      drawBox(2.16, 2.18, 0.12, 2.00, 1.04, 1.06, [1,0.94,0.82], {emissive:led});
+      drawBox(XR-0.012, XR, 0.01, H_CORP-t, 0, D-t, oak, {tex:1});
+      // Back wall divider at x = 2.08 (left 960 mm = 2-tier; right 500 mm = long + suitcase)
+      drawBox(2.08, 2.08+t, 0.01, 2.06, 0.01, 0.54, oak, {tex:1});
+      drawBox(X0+t, XR-t, 2.06, 2.06+t, 0.01, 0.55, oak, {tex:1}); // back mezzanine
+      drawBox(X0+t, 2.08, 1.04, 1.04+t, 0.01, 0.52, oak, {tex:1}); // divider shelf between 2 tiers
+      // 2-tier hanging (1.92 m!)
+      drawClothes(X0+0.03, 2.07, 1.98, 0.28, 9, 0.84, false);
+      drawClothes(X0+0.03, 2.07, 0.98, 0.28, 9, 0.82, false);
+      // Right-back long clothes (0.50 m) + blue Samsonite suitcase below!
+      drawClothes(2.10, XR-0.04, 1.98, 0.28, 4, 1.20, true);
+      drawBlueSuitcase(2.34, 0.01, 0.28);
+      // Right wall (depth 380, z = 0.56..1.07): 3-4 guitars + 3 shelves + L-mezzanine
+      drawBox(xR, XR-t, 2.06, 2.06+t, 0.55, D-t, oak, {tex:1});
+      [1.26, 1.54, 1.80].forEach(sy => drawBox(xR+0.01, XR-t, sy, sy+t, 0.56, D-t, oak, {tex:1}));
+      drawGuitarCase(2.41, 0.02, 0.65, Math.PI/2, 0);
+      drawGuitarCase(2.41, 0.02, 0.78, Math.PI/2, 1);
+      drawGuitarCase(2.41, 0.02, 0.91, Math.PI/2, 2);
+      drawGuitarCase(2.41, 0.02, 1.03, Math.PI/2, 0);
+      // Mezzanine boxes (474 mm clear!)
+      drawBox(X0+0.06, X0+0.64, 2.08, 2.48, 0.06, 0.48, blueBox, {rough:0.7});
+      drawBox(X0+0.70, X0+1.26, 2.08, 2.48, 0.06, 0.48, blueBox, {rough:0.7});
+      drawBox(2.24, XR-0.04, 2.08, 2.46, 0.58, 1.02, neutBox, {rough:0.85});
+      // Warm LED
+      drawBox(X0+0.04, XR-0.06, 2.048, 2.06, 0.48, 0.51, [1,0.94,0.82], {emissive:led});
+      drawBox(xR+0.01, xR+0.026, 0.10, 2.02, D-0.04, D-0.02, [1,0.94,0.82], {emissive:led});
 
       if (!state.hideDoors) {
-        const halfD = diagLen * 0.5;
-        // Left diagonal door hinged at (X0, zSide), swings outward!
-        drawHingedDoor(X0, zSide, 0.015, H_CORP-0.04, halfD, 0.018, diagAng, -openK * 1.55, fac, blk, 1);
-        // Right diagonal door hinged at (xFront, 1.090), swings outward!
-        drawHingedDoor(xFront, 1.090, 0.015, H_CORP-0.04, halfD, 0.018, diagAng + Math.PI, openK * 1.55, fac, blk, -1);
+        const halfD = dLen * 0.5;
+        drawHingedDoor(X0, zL, 0.015, H_CORP-0.04, halfD, 0.018, dAng, -openK * 1.55, fac, blk, 1, true);
+        drawHingedDoor(xR, D, 0.015, H_CORP-0.04, halfD, 0.018, dAng + Math.PI, openK * 1.55, fac, blk, -1, false);
       }
     }
 
     // =========================================================================
-    // VARIANT 4: WIDE WARDROBE 2150 × 620 × 2550 + OPEN OAK MARSHALL & GUITAR NICHE
+    // G2: FULL RECTANGLE CUBE 1500 × 1090 — WINGLINE BI-FOLD DOORS (4.17 m³!)
     // =========================================================================
-    if (state.variant === 'v4') {
-      const D = 0.620, xWide0 = 0.450, xNiche1 = X0; // Niche 750 mm (0.45..1.20) + Wardrobe 1400 mm (1.20..2.60)
-      // Outer shell
-      drawBox(xWide0, xWide0+t, 0, H_CORP, 0, D, fac);
-      drawBox(xNiche1, xNiche1+t, 0, H_CORP, 0, D, oak, {tex:1});
+    if (state.variant === 'g2') {
+      drawBox(X0, X0+t, 0, H_CORP, 0, D, fac); // full left wall
       drawBox(XR-t, XR, 0, H_CORP, 0, D, carc);
-      drawBox(xWide0, XR, 0, 0.080, 0, D, carc);
-      drawBox(xWide0, XR, H_CORP-t, H_CORP, 0, D, carc);
-      drawBox(xWide0+t, XR-t, 0.080, H_CORP-t, 0, 0.012, oak, {tex:1});
+      drawBox(X0, XR, H_CORP-0.025, H_CORP, 0, D, carc); // rigid 25 mm self-supporting roof for WingLine rail!
+      drawBox(X0+t, XR-t, 0.01, H_CORP-0.025, 0, 0.012, oak, {tex:1});
+      drawBox(XR-0.012, XR, 0.01, H_CORP-0.025, 0, D-t, oak, {tex:1});
+      // Top WingLine aluminum track under own 25 mm roof (ZERO load on stretch ceiling!)
+      drawBox(X0+t, XR-t, H_CORP-0.055, H_CORP-0.025, D-0.045, D-0.005, blk, {rough:0.35,metal:0.6});
 
-      // LEFT 750 mm OPEN OAK MUSIC NICHE (Marshall + 2 guitars + pedal shelves + closed mezzanine)
-      drawBox(xWide0+t, xNiche1, 0.080, 2.04, 0, 0.016, oak, {tex:1});
-      drawBox(xWide0+t, xWide0+t+0.016, 0.080, 2.04, 0.016, D, oak, {tex:1});
-      [1.32, 1.68, 2.04].forEach(sy => {
-        drawBox(xWide0+t, xNiche1, sy, sy+0.022, 0.016, D-0.01, oak, {tex:1});
-        // Warm recessed LED strip under every oak niche shelf!
-        drawBox(xWide0+0.04, xNiche1-0.04, sy-0.010, sy, D-0.10, D-0.075, [1,0.94,0.80], {emissive:led});
-      });
-      // Built-in Marshall 3-tier mini stack sitting cleanly on base podium inside niche!
-      drawMarshallStack(xWide0 + 0.24, 0.30);
-      // 2 vertical guitars right next to Marshall inside the oak showcase!
-      drawGuitarCase(xWide0 + 0.54, 0.085, 0.30, 0, 0);
-      drawGuitarCase(xWide0 + 0.66, 0.085, 0.30, 0, 1);
-      // Music/photo gear boxes on open shelves
-      drawBox(xWide0+0.06, xWide0+0.34, 1.345, 1.54, 0.14, 0.44, [0.14,0.15,0.17], {rough:0.45});
-      drawBox(xWide0+0.40, xNiche1-0.06, 1.345, 1.58, 0.14, 0.44, [0.22,0.24,0.28], {rough:0.6});
-      drawBox(xWide0+0.08, xNiche1-0.08, 1.705, 1.94, 0.16, 0.42, [0.82,0.78,0.72], {rough:0.85});
+      // Back wall (3 zones: 500 drawers+rail | 500 2-tier rail | 460 long+suitcase)
+      const xB1 = X0 + 0.520, xB2 = xB1 + 0.500;
+      drawBox(xB1, xB1+t, 0.01, 2.06, 0.01, 0.54, oak, {tex:1});
+      drawBox(xB2, xB2+t, 0.01, 2.06, 0.01, 0.54, oak, {tex:1});
+      drawBox(X0+t, XR-t, 2.06, 2.06+t, 0.01, 0.55, oak, {tex:1});
+      // Left back: 5 drawers + upper rail
+      for (let i=0; i<5; i++) drawBox(X0+0.03, xB1-0.01, 0.05+i*0.19, 0.22+i*0.19, 0.04, 0.48, oak, {tex:1});
+      drawBox(X0+t, xB1, 1.02, 1.04, 0.01, 0.52, oak, {tex:1});
+      drawClothes(X0+0.03, xB1-0.02, 1.98, 0.28, 5, 0.84, false);
+      // Center back: 2-tier clothes!
+      drawBox(xB1+t, xB2, 1.02, 1.04, 0.01, 0.52, oak, {tex:1});
+      drawClothes(xB1+0.03, xB2-0.02, 1.98, 0.28, 5, 0.84, false);
+      drawClothes(xB1+0.03, xB2-0.02, 0.96, 0.28, 5, 0.80, false);
+      // Right back: long clothes + blue Samsonite suitcase!
+      drawClothes(xB2+0.03, XR-0.04, 1.98, 0.28, 4, 1.20, true);
+      drawBlueSuitcase(2.36, 0.01, 0.28);
 
-      // RIGHT 1400 mm FULL CLOTHING WARDROBE (3 hinged doors)
-      const xMid = xNiche1 + 0.680;
-      drawBox(xMid, xMid+t, 0.080, 2.04, 0.01, D-0.02, oak, {tex:1});
-      drawBox(xNiche1+t, XR-t, 2.04, 2.04+t, 0.01, D-0.01, oak, {tex:1});
-      // 4 drawers under left half of wardrobe + rail above
-      for (let i=0; i<4; i++) drawBox(xNiche1+0.03, xMid-0.01, 0.10+i*0.18, 0.26+i*0.18, 0.05, D-0.04, oak, {tex:1});
-      drawBox(xNiche1+t, xMid, 0.84, 0.86, 0.01, D-0.02, oak, {tex:1});
-      drawClothes(xNiche1+0.04, xMid-0.03, 1.94, 0.31, 5, false);
-      drawClothes(xMid+0.04, XR-0.04, 1.94, 0.31, 6, true);
-      drawBox(xNiche1+0.04, XR-0.04, 2.028, 2.04, D-0.08, D-0.05, [1,0.94,0.82], {emissive:led});
-      // Mezzanine storage boxes
-      drawBox(xNiche1+0.06, xMid-0.04, 2.06, 2.46, 0.08, 0.52, [0.18,0.34,0.58], {rough:0.7});
-      drawBox(xMid+0.06, XR-0.06, 2.06, 2.46, 0.08, 0.52, [0.84,0.80,0.74], {rough:0.85});
+      // Right inner wall (420 mm deep, z = 0.55..1.04): 4 guitars + 3 shelves
+      const xG = XR - 0.420;
+      drawBox(xG, XR-t, 2.06, 2.06+t, 0.55, D-0.04, oak, {tex:1});
+      [1.26, 1.54, 1.80].forEach(sy => drawBox(xG+0.01, XR-t, sy, sy+t, 0.55, D-0.05, oak, {tex:1}));
+      drawGuitarCase(2.38, 0.02, 0.64, Math.PI/2, 0);
+      drawGuitarCase(2.38, 0.02, 0.76, Math.PI/2, 1);
+      drawGuitarCase(2.38, 0.02, 0.88, Math.PI/2, 2);
+      drawGuitarCase(2.38, 0.02, 1.00, Math.PI/2, 0);
+
+      // BONUS LEFT INNER WALL (240 mm slim rack, z = 0.55..1.04): 7 shelves for shoes/pedals/gear!
+      const xS = X0 + 0.240;
+      drawBox(X0+t, xS, 2.06, 2.06+t, 0.55, D-0.05, oak, {tex:1});
+      for (let i=0; i<7; i++) {
+        const sy = 0.14 + i * 0.27;
+        drawBox(X0+t, xS, sy, sy+t, 0.55, D-0.05, oak, {tex:1});
+        // Sneakers / gear boxes on left slim shelves
+        const col = i < 2 ? [0.46, 0.72, 0.18] : (i % 2 === 0 ? [0.22,0.24,0.28] : [0.76,0.72,0.66]);
+        drawBox(X0+0.04, xS-0.02, sy+t, sy+0.14, 0.62, 0.96, col, {rough:0.75});
+      }
+      // Huge U-shaped mezzanine boxes
+      drawBox(X0+0.06, X0+0.64, 2.08, 2.48, 0.06, 0.48, blueBox, {rough:0.7});
+      drawBox(X0+0.70, X0+1.28, 2.08, 2.48, 0.06, 0.48, blueBox, {rough:0.7});
+      drawBox(xG+0.02, XR-0.04, 2.08, 2.46, 0.58, 1.00, neutBox, {rough:0.85});
+      drawBox(X0+0.04, XR-0.06, 2.048, 2.06, 0.48, 0.51, [1,0.94,0.82], {emissive:led});
+      drawBox(xG+0.01, xG+0.026, 0.10, 2.02, D-0.07, D-0.05, [1,0.94,0.82], {emissive:led});
 
       if (!state.hideDoors) {
-        // Upper mezzanine doors above open music niche
-        const wnD = 0.750 * 0.5;
-        drawHingedDoor(xWide0, D+0.010, 2.04, H_CORP, wnD, 0.018, 0, -openK * 1.15, fac, blk, 1);
-        drawHingedDoor(xNiche1, D+0.010, 2.04, H_CORP, wnD, 0.018, Math.PI, openK * 1.15, fac, blk, -1);
-        // 3 full-height doors on 1400 mm wardrobe
-        const wD = 1.40 / 3;
-        drawHingedDoor(xNiche1, D+0.010, 0.02, H_CORP, wD, 0.018, 0, -openK * 1.40, fac, blk, 1);
-        drawHingedDoor(xNiche1+wD, D+0.010, 0.02, H_CORP, wD, 0.018, 0, -openK * 1.20, fac, blk, 1);
-        drawHingedDoor(XR, D+0.010, 0.02, H_CORP, wD, 0.018, Math.PI, openK * 1.40, fac, blk, -1);
+        const leafW = (R.W - 2*t - 0.01) / 4; // ~0.364 m
+        drawBiFoldPair(X0+t, D-0.02, 0.015, H_CORP-0.055, leafW, 0.018, +1, openK, fac, blk);
+        drawBiFoldPair(XR-t, D-0.02, 0.015, H_CORP-0.055, leafW, 0.018, -1, openK, fac, blk);
       }
     }
 
-    // Stretch ceiling at H = 2.60 m (50 mm clean gap above wardrobe!)
+    // =========================================================================
+    // G3: PENTAGON 1500 × 1090 — 5 WIDE DRAWERS (880) + PANTOGRAPH TO CEILING!
+    // =========================================================================
+    if (state.variant === 'g3') {
+      const zL = 0.600, xR = XR - 0.420; // 2.180 -> diag = 1186 mm!
+      drawBox(X0, X0+t, 0, H_CORP, 0, zL, fac);
+      drawBox(xR, XR, 0, H_CORP, D-t, D, fac);
+      drawBox(X0, XR, H_CORP-t, H_CORP, 0, zL, carc);
+      drawBox(xR, XR, H_CORP-t, H_CORP, zL, D, carc);
+      const dDx = xR - X0, dDz = D - zL, dLen = Math.hypot(dDx, dDz), dAng = Math.atan2(-dDz, dDx);
+      drawTBox(mat4TRS((X0+xR)/2, H_CORP-0.032, (zL+D)/2, dAng, dLen, 0.065, 0.035), fac, {rough:0.5});
+      drawBox(X0+t, XR-t, 0.01, H_CORP-t, 0, 0.012, oak, {tex:1});
+      drawBox(XR-0.012, XR, 0.01, H_CORP-t, 0, D-t, oak, {tex:1});
+
+      // Back wall divider at x = 2.00 (Left 880 mm = 5 wide drawers + mid rail + upper PANTOGRAPH; Right 580 = long + suitcase)
+      const xDiv = X0 + 0.900; // 2.000
+      drawBox(xDiv, xDiv+t, 0.01, H_CORP-t, 0.01, 0.54, oak, {tex:1});
+      // 5 wide 850 mm dresser drawers (y = 0.04 .. 0.98)
+      for (let i=0; i<5; i++) {
+        drawBox(X0+0.03, xDiv-0.01, 0.04+i*0.185, 0.21+i*0.185, 0.04, 0.50, oak, {tex:1});
+        drawBox(X0+0.34, xDiv-0.32, 0.16+i*0.185, 0.175+i*0.185, 0.50, 0.515, blk, {rough:0.35,metal:0.6});
+      }
+      drawBox(X0+t, xDiv, 0.98, 1.00, 0.01, 0.53, oak, {tex:1});
+      // Mid clothes rail (y = 1.78, clear 780 mm above dresser)
+      drawClothes(X0+0.04, xDiv-0.03, 1.78, 0.28, 8, 0.72, false);
+      // UPPER PANTOGRAPH LIFT (y = 2.44 + two black side lift arms + central pull handle!)
+      drawBox(X0+0.02, X0+0.04, 1.92, 2.45, 0.26, 0.30, blk, {rough:0.3,metal:0.7});
+      drawBox(xDiv-0.04, xDiv-0.02, 1.92, 2.45, 0.26, 0.30, blk, {rough:0.3,metal:0.7});
+      drawBox((X0+xDiv)/2 - 0.008, (X0+xDiv)/2 + 0.008, 1.66, 2.44, 0.29, 0.31, blk, {rough:0.3,metal:0.7}); // pull-down handle!
+      drawClothes(X0+0.05, xDiv-0.04, 2.45, 0.28, 7, 0.62, false);
+
+      // Right-back bay (x = 2.02..2.58): long clothes + blue suitcase + mezzanine shelf
+      drawBox(xDiv+t, XR-t, 2.06, 2.06+t, 0.01, 0.54, oak, {tex:1});
+      drawClothes(xDiv+0.04, XR-0.04, 1.98, 0.28, 5, 1.20, true);
+      drawBlueSuitcase(2.30, 0.01, 0.28);
+      drawBox(xDiv+0.04, XR-0.04, 2.08, 2.48, 0.06, 0.48, blueBox, {rough:0.7});
+
+      // Right wall (420 mm deep): 4 guitars + 3 shelves + top box
+      drawBox(xR, XR-t, 2.06, 2.06+t, 0.55, D-t, oak, {tex:1});
+      [1.26, 1.54, 1.80].forEach(sy => drawBox(xR+0.01, XR-t, sy, sy+t, 0.56, D-t, oak, {tex:1}));
+      drawGuitarCase(2.39, 0.02, 0.64, Math.PI/2, 0);
+      drawGuitarCase(2.39, 0.02, 0.76, Math.PI/2, 1);
+      drawGuitarCase(2.39, 0.02, 0.88, Math.PI/2, 2);
+      drawGuitarCase(2.39, 0.02, 1.01, Math.PI/2, 0);
+      drawBox(xR+0.02, XR-0.04, 2.08, 2.46, 0.58, 1.02, neutBox, {rough:0.85});
+      // Vertical LED
+      drawBox(xDiv-0.015, xDiv, 1.02, 2.48, 0.51, 0.525, [1,0.94,0.82], {emissive:led});
+      drawBox(xR+0.01, xR+0.026, 0.10, 2.02, D-0.04, D-0.02, [1,0.94,0.82], {emissive:led});
+
+      if (!state.hideDoors) {
+        const halfD = dLen * 0.5;
+        drawHingedDoor(X0, zL, 0.015, H_CORP-0.04, halfD, 0.018, dAng, -openK * 1.55, fac, blk, 1, true);
+        drawHingedDoor(xR, D, 0.015, H_CORP-0.04, halfD, 0.018, dAng + Math.PI, openK * 1.55, fac, blk, -1, false);
+      }
+    }
+
     if (state.ceilAlpha > 0.04) {
       gl.enable(gl.BLEND); gl.blendFunc(gl.SRC_ALPHA, gl.ONE_MINUS_SRC_ALPHA);
       if (state.ceilAlpha < 0.99) gl.depthMask(false);
@@ -744,33 +692,29 @@
 
   function getDimLabels() {
     if (state.dimMode === 'off') return [];
-    if (state.dimMode === 'room') {
-      return [
-        { p:[1.50, 2.52, 0.08], t:'Зона по задней стене: 1400 мм', cls:'room' },
-        { p:[2.48, 2.22, 0.78], t:'До турника: 1100 мм', cls:'room' },
-        { p:[2.22, 1.72, 1.54], t:'Настенный турник (остаётся!)', cls:'room' },
-        { p:[2.40, 2.58, 1.65], t:'Натяжной потолок h=2600 (зазор 50 мм)', cls:'room' },
-      ];
-    }
-    if (state.variant === 'v1') return [
-      { p:[1.68, 1.35, 0.65], t:'Левое крыло 1400×600: одежда + ящики', cls:'' },
-      { p:[2.12, 0.82, 0.88], t:'Правое крыло 450×500: 3–4 гитары', cls:'' },
-      { p:[1.90, 2.30, 0.62], t:'H=2550 (самонесущий)', cls:'' },
+    if (state.dimMode === 'room') return [
+      { p:[1.65, 2.52, 0.08], t:'Строго ≤ 1500 мм по задней стене', cls:'room' },
+      { p:[2.48, 2.22, 0.78], t:'Строго 1090 мм до турника', cls:'room' },
+      { p:[2.22, 1.72, 1.54], t:'Турник на месте', cls:'room' },
+      { p:[2.35, 2.58, 1.65], t:'Натяжной потолок h=2600 (зазор 50 мм)', cls:'room' },
     ];
-    if (state.variant === 'v2') return [
-      { p:[1.42, 0.85, 0.68], t:'Отсек 466: 2–3 гитары + полки', cls:'' },
-      { p:[2.12, 1.45, 0.68], t:'Одежда 934 мм + 3 ящика', cls:'' },
-      { p:[2.40, 0.35, 0.88], t:'+480 мм свободно до турника!', cls:'room' },
+    if (state.variant === 'g1') return [
+      { p:[1.58, 1.52, 0.35], t:'2 яруса штанг: 960×2 = 1,92 м', cls:'' },
+      { p:[2.32, 0.95, 0.30], t:'Длинная 500 мм + чемодан', cls:'' },
+      { p:[2.36, 0.75, 0.86], t:'4 гитары + 3 полки (380 мм)', cls:'' },
+      { p:[1.75, 2.34, 0.30], t:'Г-антресоль 1,0 м² (H=474 мм)', cls:'' },
     ];
-    if (state.variant === 'v3') return [
-      { p:[1.62, 1.35, 0.88], t:'Диагональный вход ~1010 мм (2 створки)', cls:'' },
-      { p:[1.88, 1.75, 0.32], t:'Внутри: штанга 1,35 м + ящики', cls:'' },
-      { p:[2.34, 0.78, 0.84], t:'Справа внутри: 3–4 гитары', cls:'' },
+    if (state.variant === 'g2') return [
+      { p:[1.24, 1.10, 0.82], t:'БОНУС: стеллаж 240 мм (7 полок!)', cls:'' },
+      { p:[1.82, 1.52, 0.32], t:'5 ящиков + 2 яруса + длинная', cls:'' },
+      { p:[2.36, 0.78, 0.85], t:'4 гитары (420 мм) + полки', cls:'' },
+      { p:[1.85, 2.48, 1.08], t:'Складная гармошка WingLine (вылет 36 см)', cls:'room' },
     ];
     return [
-      { p:[0.82, 1.05, 0.66], t:'Дубовая ниша 750 мм: Marshall + 2 гитары + LED', cls:'' },
-      { p:[1.90, 1.45, 0.68], t:'Шкаф 1400 мм: одежда 1,35 м + 4 ящика', cls:'' },
-      { p:[1.52, 2.52, 0.66], t:'Общая ширина ~2150 мм (домерить стену)', cls:'room' },
+      { p:[1.55, 0.55, 0.45], t:'Комод: 5 широких ящиков (850 мм)', cls:'' },
+      { p:[1.55, 2.28, 0.36], t:'Лифт-пантограф 880 мм под потолок!', cls:'' },
+      { p:[2.32, 0.95, 0.30], t:'Длинная 550 мм + чемодан', cls:'' },
+      { p:[2.38, 0.78, 0.86], t:'4 гитары + полки (420 мм)', cls:'' },
     ];
   }
 
@@ -811,7 +755,7 @@
     const aspect = canvas.width/Math.max(1,canvas.height), cp=Math.cos(cam.pitch), sp=Math.sin(cam.pitch);
     const eye = [cam.tx+Math.sin(cam.yaw)*cp*cam.dist, cam.ty+sp*cam.dist, cam.tz+Math.cos(cam.yaw)*cp*cam.dist];
     const view = mat4LookAt(eye, [cam.tx,cam.ty,cam.tz], Math.abs(cam.pitch)>1.5?[0,0,-1]:[0,1,0]);
-    const proj = state.ortho ? mat4Ortho(-2.3*aspect,2.3*aspect,-2.3,2.3,0.1,30) : mat4Persp(cam.fov,aspect,0.05,40);
+    const proj = state.ortho ? mat4Ortho(-2.2*aspect,2.2*aspect,-2.2,2.2,0.1,30) : mat4Persp(cam.fov,aspect,0.05,40);
     curVP = mat4Mul(proj, view);
 
     const lt = LIGHTS[state.light];
@@ -857,7 +801,7 @@
       const [a, b] = [...ptrs.values()];
       const dist = Math.hypot(b.x - a.x, b.y - a.y);
       const mid = { x: (a.x + b.x) / 2, y: (a.y + b.y) / 2 };
-      if (lastPinchDist && dist > 10) cam.tDist = Math.max(0.9, Math.min(9.0, cam.tDist * (lastPinchDist / dist)));
+      if (lastPinchDist && dist > 10) cam.tDist = Math.max(0.8, Math.min(9.0, cam.tDist * (lastPinchDist / dist)));
       if (lastMid) {
         const mdx = mid.x - lastMid.x, mdy = mid.y - lastMid.y, sc = cam.tDist * 0.0013;
         cam.tTx -= Math.cos(cam.tYaw) * mdx * sc; cam.tTz += Math.sin(cam.tYaw) * mdx * sc; cam.tTy += mdy * sc;
@@ -870,9 +814,9 @@
   canvas.addEventListener('pointercancel', endPtr);
   canvas.addEventListener('wheel', e => {
     e.preventDefault(); stopSpin();
-    if (e.ctrlKey) cam.tDist = Math.max(0.9, Math.min(9.0, cam.tDist * (1 + e.deltaY * 0.008)));
+    if (e.ctrlKey) cam.tDist = Math.max(0.8, Math.min(9.0, cam.tDist * (1 + e.deltaY * 0.008)));
     else if (Math.abs(e.deltaX) > Math.abs(e.deltaY) * 0.6 && Math.abs(e.deltaX) > 1) { cam.tYaw -= e.deltaX * 0.006; state.ortho = false; }
-    else cam.tDist = Math.max(0.9, Math.min(9.0, cam.tDist * (1 + e.deltaY * 0.0014)));
+    else cam.tDist = Math.max(0.8, Math.min(9.0, cam.tDist * (1 + e.deltaY * 0.0014)));
   }, {passive:false});
 
   let holdTimer = null;
@@ -882,7 +826,7 @@
     else if (dir === 'right') { cam.tYaw -= 0.28; state.ortho = false; }
     else if (dir === 'up') { cam.tPitch = Math.min(1.50, cam.tPitch + 0.18); state.ortho = false; }
     else if (dir === 'down') { cam.tPitch = Math.max(-0.20, cam.tPitch - 0.18); state.ortho = false; }
-    else if (dir === 'zoom_in') cam.tDist = Math.max(0.9, cam.tDist * 0.84);
+    else if (dir === 'zoom_in') cam.tDist = Math.max(0.8, cam.tDist * 0.84);
     else if (dir === 'zoom_out') cam.tDist = Math.min(9.0, cam.tDist * 1.18);
   }
   document.querySelectorAll('[data-orb]').forEach(btn => {
@@ -919,14 +863,12 @@
   document.querySelectorAll('[data-dim]').forEach(b => b.addEventListener('click', () => { state.dimMode = b.dataset.dim; document.querySelectorAll('[data-dim]').forEach(x => x.classList.toggle('active', x === b)); }));
   document.getElementById('ceil-slider').addEventListener('input', e => { state.ceilAlpha = parseFloat(e.target.value); });
 
-  // Hash support for quick screenshots (#v1..#v4)
-  if (/^#v[1-4]$/.test(location.hash)) {
-    setVariant(location.hash.slice(1));
-    goPreset('photo');
+  if (/^#g[1-3]$/.test(location.hash)) {
+    setVariant(location.hash.slice(1)); goPreset('photo');
     cam.yaw=cam.tYaw; cam.pitch=cam.tPitch; cam.dist=cam.tDist; cam.tx=cam.tTx; cam.ty=cam.tTy; cam.tz=cam.tTz;
     state.doorCur = state.doorTgt;
   } else {
-    setVariant('v1'); goPreset('photo');
+    setVariant('g1'); goPreset('photo');
   }
   requestAnimationFrame(frame);
 })();
